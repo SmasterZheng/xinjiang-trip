@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新疆之旅 · 手绘行程图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Caveat:wght@400;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FEF6E4;--paper:#FFFCF5;--ink:#3D3229;--ink-light:#8B7D6B;--border:#5D4E37;--red:#E74C3C;--blue:#5DADE2;--green:#27AE60;--orange:#F39C12;--yellow:#FFF176;--pink:#F48FB1;--purple:#AB47BC;--lake:#4FC3F7;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:'ZCOOL XiaoWei','Georgia',serif;line-height:1.7;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");opacity:0.5;pointer-events:none;z-index:9999;}
+.page{max-width:960px;margin:0 auto;padding:20px 12px 60px;}
+.hand-drawn{border:2.5px solid var(--border);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;}
+.hand-drawn-2{border:2px solid var(--border);border-radius:15px 225px 15px 255px/225px 15px 255px 15px;}
+.hand-drawn-3{border:2.5px solid var(--border);border-radius:40px 15px 200px 15px/15px 180px 15px 220px;}
+.header{text-align:center;padding:40px 20px 30px;}
+.header h1{font-family:'ZCOOL KuaiLe',cursive;font-size:clamp(2rem,6vw,3.2rem);color:var(--ink);letter-spacing:0.08em;position:relative;display:inline-block;}
+.header h1::after{content:'';position:absolute;bottom:-6px;left:-10px;right:-10px;height:12px;background:linear-gradient(90deg,transparent,var(--orange),var(--yellow),var(--orange),transparent);opacity:0.6;border-radius:50%;transform:rotate(-1deg);}
+.header .subtitle{font-family:'Caveat',cursive;font-size:1.15rem;color:var(--ink-light);margin-top:16px;}
+.header .date-badge{display:inline-block;background:var(--orange);color:#fff;padding:4px 18px;border-radius:20px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.95rem;margin-top:10px;}
+.route-section{margin:30px 0 40var(--paper);overflow:hidden;}
+.route-section h2{font-family:'ZCOOL KuaiLe',cursive;font-size:1.5rem;text-align:center;margin-bottom:20px;}
+.route-scroll{overflow-x:auto;padding-bottom:10px;}
+.route-scroll::-webkit-scrollbar{height:6px;}
+.route-scroll::-webkit-scrollbar-track{background:var(--bg);border-radius:3px;}
+.route-scroll::-webkit-scrollbar-thumb{background:var(--ink-light);border-radius:3px;}
+.route-track{display:flex;align-items:flex-start;min-width:max-content;padding:10px 20px 20px;position:relative;}
+.route-track::before{content:'';position:absolute;top:38px;left:40px;right:40px;height:4px;background:repeating-linear-gradient(90deg,var(--border) 0,var(--border) 12px,transparent 12px,transparent 20px);border-radius:2px;}
+.route-stop{display:flex;flex-direction:column;align-items:center;min-width:90px;flex-shrink:0;}
+.route-dot{width:20px;height:20px;border-radius:50%;border:3px solid var(--border);background:var(--paper);position:relative;z-index:2;margin-bottom:8px;}
+.route-dot.major{background:var(--orange);width:24px;height:24px;}
+.route-dot.scenic{background:var(--lake);}
+.route-stop .city-name{font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;text-align:center;white-space:nowrap;}
+.route-stop .city-date{font-size:0.7rem;color:var(--ink-light);white-space:nowrap;}
+.route-arrow{display:flex;flex-direction:column;align-items:center;min-width:70px;flex-shrink:0;padding-top:28px;}
+.route-arrow .mode{font-size:0.75rem;color:var(--ink-light);font-family:'Caveat',cursive;white-space:nowrap;}
+.route-arrow .arrow-line{width:50px;height:2px;background:var(--border);position:relative;margin:4px 0;}
+.route-arrow .arrow-line::after{content:'';position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left:7px solid var(--border);}
+.map-section{margin:30px 0 40px;padding:20px 10px 20px;background:var(--paper);overflow-x:auto;}
+.map-section h2{font-family:'ZCOOL KuaiLe',cursive;font-size:1.5rem;text-align:center;margin-bottom:4px;}
+.map-section .map-subtitle{text-align:center;font-size:0.82rem;color:var(--ink-light);margin-bottom:12px;}
+.xinjiang-map{width:100%;min-width:720px;display:block;margin:0 auto;}
+.map-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px;font-size:0.8rem;color:var(--ink-light);}
+.map-legend span{display:flex;align-items:center;gap:4px;}
+.legend-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--border);display:inline-block;}
+.legend-dot.start{background:var(--orange);}
+.legend-dot.scenic{background:var(--lake);}
+.phase-label{font-family:'ZCOOL KuaiLe',cursive;font-size:1.2rem;color:var(--paper);background:var(--ink);display:inline-block;padding:4px 20px;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;margin:20px 0 16px 0;}
+.itinerary-section{margin:30px 0;}
+.itinerary-section h2{font-family:'ZCOOL KuaiLe',cursive;font-size:1.5rem;text-align:center;margin-bottom:24px;}
+.timeline{position:relative;padding-left:50px;}
+.timeline::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,var(--border) 0,var(--border) 10px,transparent 10px,transparent 18px);border-radius:2px;}
+.day-card{position:relative;margin-bottom:24px;background:var(--paper);animation:fadeUp 0.5s ease forwards;opacity:0;}
+.day-card:nth-child(1px;padding:24px 16px;background:){animation-delay:.}
+.day-card::before{content:'';position:absolute;left:-38px;top:18px;width:18px;height:18px;border-radius:50%;border:3px solid var(--border);background:var(--paper);z-index:2;}
+.day-card.highlight::before{background:var(--orange)}.day-card.travel::before{background:var(--blue)}.day-card.scenic::before{background:var(--green)}
+.day-header{padding:12px 18px;border-bottom:2px dashed var(--ink-light);display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.day-num{font-family:'ZCOOL KuaiLe',cursive;font-size:1.6rem;line-height:1;color:var(--paper);min-width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex-shrink:0;}
+.day-num.n1{background:var(--red)}.day-num.n2{background:var(--orange)}.day-num.n3{background:#E67E22}.day-num.n4{background:var(--blue)}.day-num.n5{background:var(--green)}.day-num.n6{background:#43A047}.day-num.n7{background:var(--purple)}.day-num.n8{background:#7B1FA2}.day-num.n9{background:#1565C0}.day-num.n10{background:var(--red)}.day-num.n11{background:#00838F}.day-num.n12{background:var(--orange)}.day-num.n15{background:var(--red)}
+.day-info h3{font-family:'ZCOOL KuaiLe',cursive;font-size:1.1rem;margin-bottom:2px;}
+.day-info .route-text{font-size:0.85rem;color:var(--ink-light);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.day-body{padding:14px 18px;}
+.activity-list{list-style:none;padding:0;}
+.activity-list li{padding:4px 0 4px 24px;position:relative;font-size:0.92rem;}
+.activity-list li::before{content:'✦';position:absolute;left:0;top:4px;font-size:0.8rem;}
+.activity-list li:nth-child(odd)::before{color:var(--orange)}.activity-list li:nth-child(even)::before{color:var(--green)}
+.tip-bubble{margin-top:12px;padding:12px 16px;background:var(--yellow);position:relative;font-size:0.88rem;border:2px solid var(--border);border-radius:18px 18px 18px 4px;line-height:1.6;}
+.tip-bubble::before{content:'💡';position:absolute;top:-12px;left:12px;font-size:1.1rem;background:var(--yellow);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;}
+.tip-bubble.blue{background:#E3F2FD}.tip-bubble.blue::before{background:#E3F2FD}
+.tip-bubble.green{background:#E8F5E9}.tip-bubble.green::before{background:#E8F5E9}
+.tip-bubble.pink{background:#FCE4EC}.tip-bubble.pink::before{background:#FCE4EC}
+.tip-bubble.purple{background:#F3E5F5}.tip-bubble.purple::before{background:#F3E5F5}
+.tip-bubble strong{color:var(--red)}
+.cost-badge{display:inline-block;background:var(--ink);color:var(--paper);padding:2px 12px;border-radius:12px;font-family:'Caveat',cursive;font-size:0.95rem;margin-top:8px;}
+.footer{text-align:center;padding:30px 20px;margin-top:20px;border-top:3px dashed var(--ink-light);}
+.footer p{font-family:'ZCOOL KuaiLe',cursive;font-size:1.1rem;color:var(--ink-light);}
+.mountain-deco{text-align:center;margin:30px 0 10px;opacity:0.3;}
+.mountain-deco svg{max-width:300px;width:80%;}
+@media(max-width:700px){.page{padding:10px 6px 40px}.timeline{padding-left:36px}.timeline::before{left:14px}.day-card::before{left:-28px;width:14px;height:14px;top:20px}.day-header{padding:10px 12px}.day-body{padding:10px 12px}.day-num{min-width:40px;height:40px;font-size:1.3rem}}
+.day-card{transition:transform .3s ease}.day-card:hover{transform:translateX(4px)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="header">
+  <h1>新疆之旅 · 手绘行程图</h1>
+  <div class="subtitle">Nanjing → Xi'an → Yili → Sayram Lake → Nalati → Tekesi → Kalajun → Home</div>
+  <div class="date-badge">2025.6.18 — 7.2 ｜ 共16天</div>
+</header>
+
+<!-- ===== 总览路线 ===== -->
+<section class="route-section hand-drawn">
+  <h2>🗺️ 总览路线</h2>
+  <div class="route-scroll">
+    <div class="route-track">
+      <div class="route-stop"><div class="route-dot major"></div><div class="city-name">南京</div><div class="city-date">6.18 出发</div></div>
+      <div class="route-arrow"><div class="mode">🚂 火车12h</div><div class="arrow-line"></div></div>
+      <div class="route-stop"><div class="route-dot major"></div><div class="city-name">西安</div><div class="city-date">6.19 一日游</div></div>
+      <div class="route-arrow"><div class="mode">✈️ 飞机4h</div><div class="arrow-line"></div></div>
+      <div class="route-stop"><div class="route-dot major"></div><div class="city-name">伊宁</div><div class="city-date">6.20 大本营</div></div>
+      <div class="route-arrow"><div class="mode">🚗 自驾</div><div class="arrow-line"></div></div>
+      <div class="route-stop"><div class="route-dot scenic"></div><div class="city-name">赛里木湖</div><div class="city-date">6.21</div></div>
+      <div class="route-arrow"><div class="mode">🚗 4h</div><div class="arrow-line"></div></div>
+      <div class="route-stop"><div class="route-dot scenic"></div><div class="city-name">那拉提</div><div class="city-date">6.22-23</div></div>
+      <div class="route-arrow"><div class="mode">🚗 3.5h</div><div class="arrow-line"></div></div>
+      <div class="route-stop"><div class="route-dot scenic"></div><div class="city-name">特克斯</div><div class="city-date">6.24</div></div>
+      <div class="route-arrow"><div class="mode">🚗 1h</div><div class="arrow-line"></div></div>
+      <div class="route-stop"><div class="route-dot scenic"></div><div class="city-name">喀拉峻</div><div class="city-date">6.25-27</div></div>
+      <div class="route-arrow"><div class="mode">🚗 3h</div><div class="arrow-line"></div></div>
+      <div class="route-stop"><div class="route-dot major"></div><div class="city-name">伊宁</div><div class="city-date">6.27</div></div>
+      <div class="route-arrow"><div class="mode">✈️ 飞机4h</div><div class="arrow-line"></div></div>
+      <div class="route-stop"><div class="route-dot major"></div><div class="city-name">西安</div><div class="city-date">6.28-7.1</div></div>
+      <div class="route-arrow"><div class="mode">🚂 火车12h</div><div class="arrow-line"></div></div>
+      <div class="route-stop"><div class="route-dot major"></div><div class="city-name">南京</div><div class="city-date">7.2 回家</div></div>
+    </div>
+  </div>
+  <div class="map-legend">
+    <span><span class="legend-dot start"></span> 交通枢纽</span>
+    <span><span class="legend-dot scenic"></span> 风景区</span>
+  </div>
+</section>
+
+<!-- ===== 新疆环线地图 ===== -->
+<section class="map-section hand-drawn-2">
+  <h2>🏔️ 新疆景区自驾环线地图</h2>
+  <div class="map-subtitle">伊宁出发 · 顺时针环线 · 总自驾约1,100km</div>
+  <svg class="xinjiang-map" viewBox="0 0 960 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="aR" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8 2,4" fill="#E74C3C"/></marker>
+      <marker id="aG" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8 2,4" fill="#27AE60"/></marker>
+      <marker id="aB" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8 2,4" fill="#2980B9"/></marker>
+      <marker id="aP" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8 2,4" fill="#AB47BC"/></marker>
+    </defs>
+    <rect width="960" height="720" fill="#FEF9ED" rx="6"/>
+    <g opacity="0.08" fill="none" stroke="#8B7D6B" stroke-width="2"><path d="M30,350 L70,315 L110,335 L155,300 L200,325 L250,290 L300,318 L355,282 L410,310 L465,278 L520,305 L575,275 L630,300 L685,278 L740,300 L795,285 L850,308 L900,292"/></g>
+    <text x="480" y="310" text-anchor="middle" font-family="'Ma Shan Zheng',cursive" font-size="22" fill="#8B7D6B" opacity="0.12" letter-spacing="22">天 山 山 脉</text>
+    <path d="M120,460 C200,380 350,260 530,170 C620,130 680,115 740,110" fill="none" stroke="#E74C3C" stroke-width="3.5" stroke-dasharray="10,6" stroke-linecap="round" marker-end="url(#aR)"/>
+    <path d="M730,130 C640,180 500,270 360,360 C280,400 200,440 125,458" fill="none" stroke="#E74C3C" stroke-width="2" stroke-dasharray="6,5" stroke-linecap="round" opacity="0.35"/>
+    <path d="M135,478 C230,490 380,485 530,470 C620,460 700,445 790,425" fill="none" stroke="#27AE60" stroke-width="3.5" stroke-dasharray="10,6" stroke-linecap="round" marker-end="url(#aG)"/>
+    <path d="M785,440 C750,475 710,510 670,540" fill="none" stroke="#2980B9" stroke-width="3.5" stroke-dasharray="10,6" stroke-linecap="round" marker-end="url(#aB)"/>
+    <path d="M650,545 C580,545 490,545 400,540" fill="none" stroke="#AB47BC" stroke-width="3.5" stroke-dasharray="10,6" stroke-linecap="round" marker-end="url(#aP)"/>
+    <path d="M385,535 C320,525 230,500 125,470" fill="none" stroke="#AB47BC" stroke-width="2" stroke-dasharray="6,5" stroke-linecap="round" opacity="0.35"/>
+    <!-- 时间标签 -->
+    <rect x="120" y="210" width="100" height="56" rx="10" fill="#fff" stroke="#E74C3C" stroke-width="2"/>
+    <text x="170" y="233" text-anchor="middle" font-family="'Caveat',cursive" font-size="18" font-weight="700" fill="#E74C3C">🚗 ≈2h</text>
+    <text x="170" y="250" text-anchor="middle" font-family="'Caveat',cursive" font-size="12" fill="#666">~150km</text>
+    <text x="170" y="263" text-anchor="middle" font-family="'Caveat',cursive" font-size="10" fill="#aaa">G30连霍高速</text>
+    <line x1="170" y1="210" x2="210" y2="195" stroke="#E74C3C" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <rect x="610" y="215" width="120" height="48" rx="10" fill="#fff" stroke="#ccc" stroke-width="1.5"/>
+    <text x="670" y="235" text-anchor="middle" font-family="'Caveat',cursive" font-size="14" fill="#888">含果子沟</text>
+    <text x="670" y="253" text-anchor="middle" font-family="'Caveat',cursive" font-size="16" font-weight="700" fill="#999">≈2.5h · ~160km</text>
+    <rect x="370" y="510" width="100" height="56" rx="10" fill="#fff" stroke="#27AE60" stroke-width="2"/>
+    <text x="420" y="533" text-anchor="middle" font-family="'Caveat',cursive" font-size="18" font-weight="700" fill="#27AE60">🚗 ≈4h</text>
+    <text x="420" y="550" text-anchor="middle" font-family="'Caveat',cursive" font-size="12" fill="#666">~270km</text>
+    <text x="420" y="563" text-anchor="middle" font-family="'Caveat',cursive" font-size="10" fill="#aaa">G218国道翻天山</text>
+    <line x1="420" y1="510" x2="450" y2="485" stroke="#27AE60" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <rect x="800" y="480" width="100" height="56" rx="10" fill="#fff" stroke="#2980B9" stroke-width="2"/>
+    <text x="850" y="503" text-anchor="middle" font-family="'Caveat',cursive" font-size="18" font-weight="700" fill="#2980B9">🚗 ≈3.5h</text>
+    <text x="850" y="520" text-anchor="middle" font-family="'Caveat',cursive" font-size="12" fill="#666">~200km</text>
+    <text x="850" y="533" text-anchor="middle" font-family="'Caveat',cursive" font-size="10" fill="#aaa">S316省道</text>
+    <line x1="800" y1="495" x2="770" y2="480" stroke="#2980B9" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <rect x="470" y="580" width="90" height="48" rx="10" fill="#fff" stroke="#AB47BC" stroke-width="2"/>
+    <text x="515" y="600" text-anchor="middle" font-family="'Caveat',cursive" font-size="18" font-weight="700" fill="#AB47BC">🚗 ≈1h</text>
+    <text x="515" y="618" text-anchor="middle" font-family="'Caveat',cursive" font-size="12" fill="#666">~30km</text>
+    <line x1="515" y1="580" x2="520" y2="555" stroke="#AB47BC" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <rect x="30" y="580" width="95" height="48" rx="10" fill="#fff" stroke="#8E24AA" stroke-width="2"/>
+    <text x="78" y="600" text-anchor="middle" font-family="'Caveat',cursive" font-size="18" font-weight="700" fill="#8E24AA">🚗 ≈3h</text>
+    <text x="78" y="618" text-anchor="middle" font-family="'Caveat',cursive" font-size="12" fill="#666">~300km</text>
+    <line x1="78" y1="580" x2="200" y2="545" stroke="#8E24AA" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <!-- 景点节点 -->
+    <circle cx="120" cy="460" r="22" fill="#F39C12" stroke="#5D4E37" stroke-width="3"/><circle cx="120" cy="460" r="11" fill="#fff" opacity="0.35"/>
+    <text x="120" y="428" text-anchor="middle" font-family="'ZCOOL KuaiLe',cursive" font-size="18" fill="#3D3229" font-weight="bold">伊宁</text>
+    <text x="120" y="496" text-anchor="middle" font-family="'Caveat',cursive" font-size="11" fill="#8B7D6B">大本营 · 六星街</text>
+    <text x="120" y="510" text-anchor="middle" font-family="'Caveat',cursive" font-size="10" fill="#bbb">Day3-4 / Day10-11</text>
+    <ellipse cx="740" cy="110" rx="34" ry="22" fill="#4FC3F7" stroke="#5D4E37" stroke-width="2.5" opacity="0.85"/><ellipse cx="740" cy="107" rx="17" ry="11" fill="#B3E5FC" opacity="0.5"/>
+    <text x="740" y="78" text-anchor="middle" font-family="'ZCOOL KuaiLe',cursive" font-size="16" fill="#1565C0" font-weight="bold">赛里木湖</text>
+    <text x="740" y="63" text-anchor="middle" font-family="'Caveat',cursive" font-size="11" fill="#8B7D6B">🌊 大西洋最后一滴泪</text>
+    <text x="740" y="148" text-anchor="middle" font-family="'Caveat',cursive" font-size="10" fill="#bbb">Day4 · 约拍¥144/人</text>
+    <rect x="410" y="250" width="85" height="28" rx="6" fill="#FFF9C4" stroke="#F57F17" stroke-width="1.5"/>
+    <text x="453" y="269" text-anchor="middle" font-family="'ZCOOL KuaiLe',cursive" font-size="12" fill="#E65100">🌉 果子沟大桥</text>
+    <text x="453" y="290" text-anchor="middle" font-family="'Caveat',cursive" font-size="10" fill="#bbb">📸 约拍打卡</text>
+    <circle cx="790" cy="425" r="20" fill="#66BB6A" stroke="#5D4E37" stroke-width="3"/><circle cx="790" cy="425" r="10" fill="#fff" opacity="0.35"/>
+    <text x="790" y="394" text-anchor="middle" font-family="'ZCOOL KuaiLe',cursive" font-size="16" fill="#2E7D32" font-weight="bold">那拉提</text>
+    <text x="790" y="380" text-anchor="middle" font-family="'Caveat',cursive" font-size="11" fill="#8B7D6B">🏔️ 空中草原 · 盘龙古道</text>
+    <text x="790" y="460" text-anchor="middle" font-family="'Caveat',cursive" font-size="10" fill="#bbb">Day5-6 · ¥200/人</text>
+    <polygon points="665,537 680,529 680,545 665,553 650,545 650,529" fill="#AB47BC" stroke="#5D4E37" stroke-width="2.5"/>
+    <polygon points="665,537 674,533 674,541 665,545 656,541 656,533" fill="#CE93D8" opacity="0.45"/>
+    <text x="665" y="507" text-anchor="middle" font-family="'ZCOOL KuaiLe',cursive" font-size="14" fill="#6A1B9A" font-weight="bold">特克斯</text>
+    <text x="665" y="493" text-anchor="middle" font-family="'Caveat',cursive" font-size="11" fill="#8B7D6B">☯️ 八卦城 · 不夜城</text>
+    <text x="665" y="572" text-anchor="middle" font-family="'Caveat',cursive" font-size="10" fill="#bbb">Day7 · ¥253</text>
+    <circle cx="400" cy="540" r="18" fill="#8D6E63" stroke="#5D4E37" stroke-width="3"/><circle cx="400" cy="540" r="9" fill="#fff" opacity="0.35"/>
+    <text x="400" y="510" text-anchor="middle" font-family="'ZCOOL KuaiLe',cursive" font-size="15" fill="#4E342E" font-weight="bold">喀拉峻</text>
+    <text x="400" y="496" text-anchor="middle" font-family="'Caveat',cursive" font-size="11" fill="#8B7D6B">🏕️ 人体草原 · 鲜花台</text>
+    <text x="400" y="572" text-anchor="middle" font-family="'Caveat',cursive" font-size="10" fill="#bbb">Day8-10 · ¥160/人</text>
+    <g transform="translate(860,200)"><rect x="-55" y="-18" width="110" height="36" rx="18" fill="#E74C3C" opacity="0.88"/><text x="0" y="6" text-anchor="middle" font-family="'ZCOOL KuaiLe',cursive" font-size="14" fill="#fff">🔄 顺时针环线</text></g>
+    <g transform="translate(880,70)"><circle cx="0" cy="0" r="30" fill="var(--paper)" stroke="#8B7D6B" stroke-width="1.5" opacity="0.85"/><line x1="0" y1="-24" x2="0" y2="24" stroke="#8B7D6B" stroke-width="1"/><line x1="-24" y1="0" x2="24" y2="0" stroke="#8B7D6B" stroke-width="1"/><polygon points="0,-24 -5,-11 5,-11" fill="#E74C3C"/><text x="0" y="-34" text-anchor="middle" font-family="'Caveat',cursive" font-size="16" fill="#E74C3C" font-weight="bold">N</text><text x="0" y="42" text-anchor="middle" font-family="'Caveat',cursive" font-size="12" fill="#8B7D6B">S</text><text x="38" y="5" text-anchor="middle" font-family="'Caveat',cursive" font-size="12" fill="#8B7D6B">E</text><text x="-38" y="5" text-anchor="middle" font-family="'Caveat',cursive" font-size="12" fill="#8B7D6B">W</text></g>
+    <g font-family="'Caveat',cursive" font-weight="700"><circle cx="215" cy="310" r="13" fill="#fff" stroke="#E74C3C" stroke-width="2"/><text x="215" y="315" text-anchor="middle" font-size="15" fill="#E74C3C">❶</text><circle cx="680" cy="300" r="13" fill="#fff" stroke="#ccc" stroke-width="1.5"/><text x="680" y="305" text-anchor="middle" font-size="15" fill="#999">❷</text><circle cx="460" cy="480" r="13" fill="#fff" stroke="#27AE60" stroke-width="2"/><text x="460" y="485" text-anchor="middle" font-size="15" fill="#27AE60">❸</text><circle cx="770" cy="465" r="13" fill="#fff" stroke="#2980B9" stroke-width="2"/><text x="770" y="470" text-anchor="middle" font-size="15" fill="#2980B9">❹</text><circle cx="530" cy="545" r="13" fill="#fff" stroke="#AB47BC" stroke-width="2"/><text x="530" y="550" text-anchor="middle" font-size="15" fill="#AB47BC">❺</text><circle cx="240" cy="510" r="13" fill="#fff" stroke="#8E24AA" stroke-width="2"/><text x="240" y="515" text-anchor="middle" font-size="15" fill="#8E24AA">❻</text></g>
+    <rect x="350" y="645" width="260" height="40" rx="20" fill="#3D3229" opacity="0.9"/>
+    <text x="480" y="671" text-anchor="middle" font-family="'ZCOOL KuaiLe',cursive" font-size="14" fill="#FFF176">全程自驾 ≈1,100km · 总驾驶 ≈16小时</text>
+    <g transform="translate(30,640)"><rect x="0" y="0" width="180" height="88" rx="8" fill="var(--paper)" stroke="#8B7D6B" stroke-width="1.5" opacity="0.92"/><text x="14" y="18" font-family="'ZCOOL KuaiLe',cursive" font-size="12" fill="#3D3229">图例</text><line x1="10" y1="24" x2="170" y2="24" stroke="#ddd" stroke-width="0.5"/><circle cx="24" cy="40" r="5" fill="#F39C12" stroke="#5D4E37" stroke-width="1.5"/><text x="36" y="44" font-family="'Caveat',cursive" font-size="11" fill="#3D3229">交通枢纽城市</text><ellipse cx="24" cy="58" rx="7" ry="5" fill="#4FC3F7" stroke="#5D4E37" stroke-width="1.5"/><text x="36" y="62" font-family="'Caveat',cursive" font-size="11" fill="#3D3229">自然景区</text><line x1="12" y1="78" x2="36" y2="78" stroke="#8B7D6B" stroke-width="2" stroke-dasharray="6,3"/><text x="42" y="82" font-family="'Caveat',cursive" font-size="11" fill="#3D3229">实线=去程 虚线=返程</text></g>
+  </svg>
+  <div class="map-legend"><span><span class="legend-dot start"></span> 交通枢纽</span><span><span class="legend-dot scenic"></span> 风景区</span><span style="color:var(--red);">❶❷❸❹❺❻ 自驾路段</span></div>
+</section>
+
+<!-- ===== 行程详情 ===== -->
+<section class="itinerary-section">
+  <h2>📋 每日行程详情</h2>
+  <div class="phase-label">🛤️ 第一阶段 · 出发中转</div>
+  <div class="timeline">
+    <div class="day-card hand-drawn travel"><div class="day-header"><div class="day-num n1">D1</div><div class="day-info"><h3>6月18日 周四</h3><div class="route-text"><span>🚂</span><span>南京 → 西安 ｜ 火车硬卧</span></div></div></div><div class="day-body"><ul class="activity-list"><li>晚上 20:00 南京站出发</li><li>次日早上 ~08:00 到达西安</li><li>硬卧睡一觉就到了，推荐带个U型枕和眼罩</li></ul><div class="tip-bubble"><strong>硬卧小贴士：</strong>建议带一次性床单/枕套，充电宝（上铺没有插座），泡面/零食。</div><div class="cost-badge">💰 ¥523（硬卧）</div></div></div>
+    <div class="day-card hand-drawn-2"><div class="day-header"><div class="day-num n2">D2</div><div class="day-info"><h3>6月19日 周五</h3><div class="route-text"><span>🏙️</span><span>西安一日游 ｜ 晚住机场附近</span></div></div></div><div class="day-body"><ul class="activity-list"><li>早上到达西安，寄存行李</li><li>白天逛西安：回民街/钟楼/城墙/大雁塔</li><li>下午/傍晚前往机场附近住宿</li><li>笠柏居商务宾馆（机场店）— 免费送机</li></ul><div class="tip-bubble green"><strong>西安速览：</strong>时间有限建议选1-2个精华景点。回民街小吃可以尝尝肉夹馍、凉皮、羊肉泡馍。</div><div class="cost-badge">💰 住宿 ¥92</div></div></div>
+    <div class="day-card hand-drawn travel"><div class="day-header"><div class="day-num n3">D3</div><div class="day-info"><h3>6月20日 周六</h3><div class="route-text"><span>✈️</span><span>西安 → 伊宁 ｜ 飞机 10:50-15:15</span></div></div></div><div class="day-body"><ul class="activity-list"><li>上午飞往伊宁，约4小时</li><li>下午到达伊宁，入住「黎你很近民宿」</li><li>下午/傍晚逛六星街——异域风情街区</li><li>六星街有很多手工冰淇淋、列巴、烤肉</li></ul><div class="tip-bubble blue"><strong>六星街攻略：</strong>六星街是伊宁最有特色的老街区，俄罗斯风格建筑+维吾尔族风情。推荐傍晚去，光线好拍照美。</div><div class="cost-badge">💰 机票¥3,069/2人 ｜ 住宿 ¥288.5</div></div></div>
+  </div>
+  <div class="phase-label">🏔️ 第二阶段 · 新疆景区环线</div>
+  <div class="timeline">
+    <div class="day-card hand-drawn-2 scenic"><div class="day-header"><div class="day-num n4">D4</div><div class="day-info"><h3>6月21日 周日</h3><div class="route-text"><span>🚗</span><span>伊宁 → 赛里木湖 → 果子沟大桥 → 伊宁 ｜ 往返约4.5h</span></div></div></div><div class="day-body"><ul class="activity-list"><li>租车自驾，约150km到赛里木湖（约2小时）</li><li>约拍摄影师同行 ¥144/人</li><li>赛里木湖环湖游览——「大西洋最后一滴泪」</li><li>果子沟大桥拍照——超壮观的斜拉桥+雪山背景</li><li>傍晚返回伊宁（含果子沟约2.5小时）</li></ul><div class="tip-bubble"><strong>赛里木湖必知：</strong><br>• 海拔2000m+，温差大，<strong>一定要带厚外套！</strong><br>• 湖边紫外线强，防晒霜+墨镜+帽子必备<br>• 环湖公路约90km，建议自驾环一圈<br>• 拍照最佳时间：上午10点前或下午6点后</div><div class="cost-badge">💰 租车¥1,560/7天 ｜ 约拍¥144/人</div></div></div>
+    <div class="day-card hand-drawn scenic"><div class="day-header"><div class="day-num n5">D5</div><div class="day-info"><h3>6月22日 周一</h3><div class="route-text"><span>🚗</span><span>伊宁 → 那拉提 ｜ 自驾约4小时 · 270km</span></div></div></div><div class="day-body"><ul class="activity-list"><li>早上出发（经G218国道翻越天山，约4小时）</li><li>自驾游门票 ¥200/人（48小时有效！）</li><li>下午进入景区，游牧人家网红桥打卡</li><li>沿溪流往上走，过铁门后景色更美</li><li>上山走右手边——雪山+草地更出片</li><li>住宿：游牧人家毡房（微信预订）¥600</li></ul><div class="tip-bubble purple"><strong>那拉提空中草原攻略：</strong><br>• <strong>盘龙古道建议11点前或18:00后到</strong><br>• 沿着溪流往上走，<strong>过铁门上面更好看！</strong><br>• 上山走<strong>右手边</strong>的雪山+草地路线更出片<br>• 48小时门票有效，可以分两天玩！</div><div class="cost-badge">💰 门票¥200/人 ｜ 毡房¥600</div></div></div>
+    <div class="day-card hand-drawn-2"><div class="day-header"><div class="day-num n6">D6</div><div class="day-info"><h3>6月23日 周二</h3><div class="route-text"><span>🏞️</span><span>那拉提景区继续游玩 ｜ 晚住镇上</span></div></div></div><div class="day-body"><ul class="activity-list"><li>继续在那拉提景区探索（48h门票有效）</li><li>可以骑马深入草原（约¥80-100/h）</li><li>晚上9-10点出景区</li><li>下山到那拉提镇住宿 ¥157</li></ul><div class="tip-bubble green"><strong>第二天玩法：</strong>可以去河谷草原区域，或者骑马去更深处的牧场。镇上有不少餐厅，可以吃到正宗的手抓肉和大盘鸡。</div><div class="cost-badge">💰 住宿¥157</div></div></div>
+    <div class="day-card hand-drawn"><div class="day-header"><div class="day-num n7">D7</div><div class="day-info"><h3>6月24日 周三</h3><div class="route-text"><span>🚗</span><span>那拉提 → 特克斯八卦城 ｜ 自驾约3.5h · 200km</span></div></div></div><div class="day-body"><ul class="activity-list"><li>上午出发，经S316省道约3.5小时</li><li>入住广聚源民宿 ¥253</li><li>下午逛八卦城——世界最大八卦城市</li><li>晚上逛不夜城，<strong>有免费表演！</strong></li></ul><div class="tip-bubble pink"><strong>八卦城须知：</strong><br>• 八卦城没有红绿灯（真的！）<br>• 拍全景要去高处观景台<br>• <strong>晚上不夜城免费表演别错过！</strong></div><div class="cost-badge">💰 住宿¥253</div></div></div>
+    <div class="day-card hand-drawn-2 scenic"><div class="day-header"><div class="day-num n8">D8</div><div class="day-info"><h3>6月25日 周四</h3><div class="route-text"><span>🚗</span><span>特克斯 → 喀拉峻 ｜ 自驾约1h · 30km ｜ 晚8点后入园</span></div></div></div><div class="day-body"><ul class="activity-list"><li>白天在特克斯闲逛</li><li>入住「喀拉峻爱上山营地」</li><li><strong>晚上8点之后入园</strong> ¥160/人</li><li>营地住宿2晚</li></ul><div class="tip-bubble"><strong>入园时机：</strong><br>• <strong>晚上8点后入园</strong>，提前确认安排<br>• 营地海拔高，夜晚很冷，带好羽绒服<br>• 提前下载离线地图</div><div class="cost-badge">💰 门票¥160/人 ｜ 营地¥460/晚×2</div></div></div>
+    <div class="day-card hand-drawn scenic"><div class="day-header"><div class="day-num n9">D9</div><div class="day-info"><h3>6月26日 周五</h3><div class="route-text"><span>🥾</span><span>喀拉峻全天游玩</span></div></div></div><div class="day-body"><div class="tip-bubble blue"><strong>两种玩法选一种：</strong><br><br>🚗 <strong>自驾党：</strong>东门进→万纳停车→大巴到鲜花台→骑马到猎鹰台→北门出<br><br>🚌 <strong>区间车党：</strong>北门进→大巴到鲜花台→骑马到猎鹰台→原路返回<br><br>📌 推荐：区间车到猎鹰台→骑马(¥80/人)去观景台→骑马下来坐车下山</div><div class="tip-bubble green"><strong>拍照Tips：</strong>人体草原是标志性景观，上午和傍晚光影最好。鲜花台到猎鹰台最出片！</div><div class="cost-badge">💰 骑马¥80/人</div></div></div>
+    <div class="day-card hand-drawn-2 highlight"><div class="day-header"><div class="day-num n10">D10</div><div class="day-info"><h3>6月27日 周六</h3><div class="route-text"><span>🐎🚗</span><span>喀拉峻 → 伊宁 ｜ 自驾约3h · 300km</span></div></div></div><div class="day-body"><ul class="activity-list"><li>骑马去库尔代河谷</li><li>越野车返回 ¥666/人</li><li>晚上8点后出园</li><li>开车约3小时返回伊宁</li><li>入住「紫嫣吉娜民宿」¥143</li></ul><div class="tip-bubble pink"><strong>库尔代河谷骑马：</strong><br>• ¥666/人含骑马+越野车<br>• 骑马进河谷约1-2小时<br>• 不会骑马也没关系，有当地人牵马<br>• <strong>建议当晚返回伊宁</strong></div><div class="cost-badge">💰 骑马+越野车¥666/人 ｜ 住宿¥143</div></div></div>
+  </div>
+  <div class="phase-label">✈️ 第三阶段 · 返程回家</div>
+  <div class="timeline">
+    <div class="day-card hand-drawn-2 travel"><div class="day-header"><div class="day-num n11">D11</div><div class="day-info"><h3>6月28日 周日</h3><div class="route-text"><span>✈️</span><span>伊宁 → 西安 ｜ 飞机 16:00-19:55</span></div></div></div><div class="day-body"><ul class="activity-list"><li>上午在伊宁最后逛逛</li><li>下午16:00航班飞西安</li><li>晚上19:55到达西安</li></ul><div class="tip-bubble"><strong>返程提醒：</strong>建议提前2小时到机场。可带薰衣草精油、蜂蜜、奶酪、风干牛肉。</div><div class="cost-badge">💰 机票¥2,807/2人</div></div></div>
+    <div class="day-card hand-drawn"><div class="day-header"><div class="day-num n12">D12</div><div class="day-info"><h3>6.29 周一 — 7.1 周三</h3><div class="route-text"><span>🏙️</span><span>西安自由活动（3天）</span></div></div></div><div class="day-body"><ul class="activity-list"><li>可以去：兵马俑、华清宫、城墙骑行、大唐不夜城</li><li>吃吃吃：肉夹馍、凉皮、biangbiang面、羊肉泡馍</li></ul><div class="tip-bubble green"><strong>推荐：</strong>老米家大雨泡馍、盛志望麻酱凉皮、大皮院/洒金桥美食街</div></div></div>
+    <div class="day-card hand-drawn-2 travel"><div class="day-header"><div class="day-num n15">D15</div><div class="day-info"><h3>7月2日 周四</h3><div class="route-text"><span>🚂</span><span>西安 → 南京 ｜ 火车硬卧 21:00-09:00+1</span></div></div></div><div class="day-body"><ul class="activity-list"><li>晚上21:00出发，次日早上09:00到南京</li></ul><div class="cost-badge">💰 ¥523（硬卧）</div></div></div>
+    <div class="day-card hand-drawn"><div class="day-header"><div class="day-num n12">D16</div><div class="day-info"><h3>7月3日 周五</h3><div class="route-text"><span>🏠</span><span>到家躺平！</span></div></div></div><div class="day-body"><div class="tip-bubble" style="text-align:center;"><strong style="font-size:1.1rem;">🎉 新疆之旅圆满结束！🎉</strong></div></div></div>
+  </div>
+  <div class="mountain-deco"><svg viewBox="0 0 300 60" xmlns="http://www.w3.org/2000/svg"><path d="M0,60 L30,25 L55,45 L80,15 L110,40 L140,10 L170,35 L200,20 L225,42 L255,18 L280,38 L300,60 Z" fill="none" stroke="#8B7D6B" stroke-width="2"/><path d="M0,60 L40,35 L70,50 L100,30 L130,48 L160,25 L190,45 L220,28 L250,48 L280,30 L300,60 Z" fill="none" stroke="#8B7D6B" stroke-width="1.5" opacity="0.5"/></svg></div>
+</section>
+
+<!-- ===== 费用明细（优化版）===== -->
+<section class="route-section hand-drawn-3" style="margin-top:20px;">
+  <h2>💰 费用明细（2人同行）</h2>
+
+  <!-- 交通 -->
+  <div style="margin-top:22px;">
+    <div style="font-family:'ZCOOL KuaiLe',cursive;font-size:1.1rem;margin-bottom:10px;">
+      <span style="display:inline-block;width:26px;height:26px;background:var(--red);color:#fff;border-radius:50%;text-align:center;line-height:26px;font-size:0.8rem;vertical-align:middle;">🚂</span> 交通费用
+    </div>
+    <div style="background:var(--bg);border-radius:12px;padding:14px;overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+        <thead><tr style="border-bottom:2px dashed var(--ink-light);">
+          <th style="text-align:left;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">日期</th>
+          <th style="text-align:left;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">项目</th>
+          <th style="text-align:right;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">2人合计</th>
+          <th style="text-align:right;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">人均</th>
+        </tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px dashed #e0d8cc;"><td style="padding:7px;">6.18</td><td style="padding:7px;">🚂 南京→西安 硬卧</td><td style="padding:7px;text-align:right;font-family:'Caveat',cursive;font-size:1rem;">¥523</td><td style="padding:7px;text-align:right;color:var(--red);font-weight:bold;">¥261.5</td></tr>
+          <tr style="border-bottom:1px dashed #e0d8cc;background:#fff8f0;"><td style="padding:7px;">6.20</td><td style="padding:7px;">✈️ 西安→伊宁 机票 <span style="font-size:0.72rem;color:#aaa;">已确认</span></td><td style="padding:7px;text-align:right;font-family:'Caveat',cursive;font-size:1rem;">¥3,069</td><td style="padding:7px;text-align:right;color:var(--red);font-weight:bold;">¥1,535</td></tr>
+          <tr style="border-bottom:1px dashed #e0d8cc;"><td style="padding:7px;">6.21-27</td><td style="padding:7px;">🚗 新疆自驾租车7天 <span style="font-size:0.72rem;color:#aaa;">已确认</span></td><td style="padding:7px;text-align:right;font-family:'Caveat',cursive;font-size:1rem;">¥1,560</td><td style="padding:7px;text-align:right;color:var(--red);font-weight:bold;">¥780</td></tr>
+          <tr style="border-bottom:1px dashed #e0d8cc;background:#fff8f0;"><td style="padding:7px;">6.28</td><td style="padding:7px;">✈️ 伊宁→西安 机票 <span style="font-size:0.72rem;color:#aaa;">已确认</span></td><td style="padding:7px;text-align:right;font-family:'Caveat',cursive;font-size:1rem;">¥2,807</td><td style="padding:7px;text-align:right;color:var(--red);font-weight:bold;">¥1,404</td></tr>
+          <tr><td style="padding:7px;">7.2</td><td style="padding:7px;">🚂 西安→南京 硬卧</td><td style="padding:7px;text-align:right;font-family:'Caveat',cursive;font-size:1rem;">¥523</td><td style="padding:7px;text-align:right;color:var(--red);font-weight:bold;">¥261.5</td></tr>
+        </tbody>
+        <tfoot><tr style="border-top:2.5px solid var(--ink);">
+          <td colspan="2" style="padding:9px;font-family:'ZCOOL KuaiLe',cursive;">交通小计</td>
+          <td style="padding:9px;text-align:right;font-family:'ZCOOL KuaiLe',cursive;font-size:1.05rem;color:var(--red);">¥9,005</td>
+          <td style="padding:9px;text-align:right;font-family:'ZCOOL KuaiLe',cursive;font-size:1.05rem;color:var(--red);">¥4,241</td>
+        </tr></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- 住宿 -->
+  <div style="margin-top:22px;">
+    <div style="font-family:'ZCOOL KuaiLe',cursive;font-size:1.1rem;margin-bottom:10px;">
+      <span style="display:inline-block;width:26px;height:26px;background:var(--blue);color:#fff;border-radius:50%;text-align:center;line-height:26px;font-size:0.8rem;vertical-align:middle;">🏨</span> 住宿费用（按房间计，2人均摊）
+    </div>
+    <div style="background:var(--bg);border-radius:12px;padding:14px;overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+        <thead><tr style="border-bottom:2px dashed var(--ink-light);">
+          <th style="text-align:left;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">日期</th>
+          <th style="text-align:left;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">住宿</th>
+          <th style="text-align:center;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">晚</th>
+          <th style="text-align:right;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">房价</th>
+          <th style="text-align:right;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">人均</th>
+        </tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px dashed #e0d8cc;"><td style="padding:6px;">6.19</td><td style="padding:6px;">西安 笠柏居商务宾馆</td><td style="padding:6px;text-align:center;">1</td><td style="padding:6px;text-align:right;font-family:'Caveat',cursive;">¥92</td><td style="padding:6px;text-align:right;color:var(--red);font-weight:bold;">¥46</td></tr>
+          <tr style="border-bottom:1px dashed #e0d8cc;background:#fff8f0;"><td style="padding:6px;">6.20-21</td><td style="padding:6px;">伊宁 黎你很近民宿</td><td style="padding:6px;text-align:center;">2</td><td style="padding:6px;text-align:right;font-family:'Caveat',cursive;">¥289×2</td><td style="padding:6px;text-align:right;color:var(--red);font-weight:bold;">¥289</td></tr>
+          <tr style="border-bottom:1px dashed #e0d8cc;"><td style="padding:6px;">6.22</td><td style="padding:6px;">那拉提 游牧人家毡房</td><td style="padding:6px;text-align:center;">1</td><td style="padding:6px;text-align:right;font-family:'Caveat',cursive;">¥600</td><td style="padding:6px;text-align:right;color:var(--red);font-weight:bold;">¥300</td></tr>
+          <tr style="border-bottom:1px dashed #e0d8cc;background:#fff8f0;"><td style="padding:6px;">6.23</td><td style="padding:6px;">那拉提镇 携程酒店</td><td style="padding:6px;text-align:center;">1</td><td style="padding:6px;text-align:right;font-family:'Caveat',cursive;">¥157</td><td style="padding:6px;text-align:right;color:var(--red);font-weight:bold;">¥79</td></tr>
+          <tr style="border-bottom:1px dashed #e0d8cc;"><td style="padding:6px;">6.24</td><td style="padding:6px;">特克斯 广聚源民宿</td><td style="padding:6px;text-align:center;">1</td><td style="padding:6px;text-align:right;font-family:'Caveat',cursive;">¥253</td><td style="padding:6px;text-align:right;color:var(--red);font-weight:bold;">¥127</td></tr>
+          <tr style="border-bottom:1px dashed #e0d8cc;background:#fff8f0;"><td style="padding:6px;">6.25-26</td><td style="padding:6px;">喀拉峻爱上山营地</td><td style="padding:6px;text-align:center;">2</td><td style="padding:6px;text-align:right;font-family:'Caveat',cursive;">¥460×2</td><td style="padding:6px;text-align:right;color:var(--red);font-weight:bold;">¥460</td></tr>
+          <tr><td style="padding:6px;">6.27</td><td style="padding:6px;">伊宁 紫嫣吉娜民宿</td><td style="padding:6px;text-align:center;">1</td><td style="padding:6px;text-align:right;font-family:'Caveat',cursive;">¥143</td><td style="padding:6px;text-align:right;color:var(--red);font-weight:bold;">¥72</td></tr>
+        </tbody>
+        <tfoot><tr style="border-top:2.5px solid var(--ink);">
+          <td colspan="3" style="padding:9px;font-family:'ZCOOL KuaiLe',cursive;">住宿小计 · 共9晚</td>
+          <td style="padding:9px;text-align:right;font-family:'ZCOOL KuaiLe',cursive;font-size:1.05rem;color:var(--red);">¥2,742</td>
+          <td style="padding:9px;text-align:right;font-family:'ZCOOL KuaiLe',cursive;font-size:1.05rem;color:var(--red);">¥1,371</td>
+        </tr></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- 门票及活动 -->
+  <div style="margin-top:22px;">
+    <div style="font-family:'ZCOOL KuaiLe',cursive;font-size:1.1rem;margin-bottom:10px;">
+      <span style="display:inline-block;width:26px;height:26px;background:var(--green);color:#fff;border-radius:50%;text-align:center;line-height:26px;font-size:0.8rem;vertical-align:middle;">🎫</span> 门票及活动
+    </div>
+    <div style="background:var(--bg);border-radius:12px;padding:14px;overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+        <thead><tr style="border-bottom:2px dashed var(--ink-light);">
+          <th style="text-align:left;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">日期</th>
+          <th style="text-align:left;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">项目</th>
+          <th style="text-align:right;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">2人合计</th>
+          <th style="text-align:right;padding:6px;font-family:'ZCOOL KuaiLe',cursive;font-size:0.85rem;">人均</th>
+        </tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px dashed #e0d8cc;"><td style="padding:7px;">6.21</td><td style="padding:7px;">📸 赛里木湖+果子沟 约拍摄影师</td><td style="padding:7px;text-align:right;font-family:'Caveat',cursive;">¥432</td><td style="padding:7px;text-align:right;color:var(--red);font-weight:bold;">¥216</td></tr>
+          <tr style="border-bottom:1px dashed #e0d8cc;background:#fff8f0;"><td style="padding:7px;">6.22-23</td><td style="padding:7px;">🏔️ 那拉提自驾游门票 200/人（48h有效）</td><td style="padding:7px;text-align:right;font-family:'Caveat',cursive;">¥400</td><td style="padding:7px;text-align:right;color:var(--red);font-weight:bold;">¥200</td></tr>
+          <tr style="border-bottom:1px dashed #e0d8cc;"><td style="padding:7px;">6.25-26</td><td style="padding:7px;">🏕️ 喀拉峻门票 160/人</td><td style="padding:7px;text-align:right;font-family:'Caveat',cursive;">¥320</td><td style="padding:7px;text-align:right;color:var(--red);font-weight:bold;">¥160</td></tr>
+          <tr style="border-bottom:1px dashed #e0d8cc;background:#fff8f0;"><td style="padding:7px;">6.26</td><td style="padding:7px;">🐎 喀拉峻骑马（猎鹰台）80/人</td><td style="padding:7px;text-align:right;font-family:'Caveat',cursive;">¥160</td><td style="padding:7px;text-align:right;color:var(--red);font-weight:bold;">¥80</td></tr>
+          <tr><td style="padding:7px;">6.27</td><td style="padding:7px;">🐎🚗 库尔代河谷骑马+越野车 666/人</td><td style="padding:7px;text-align:right;font-family:'Caveat',cursive;">¥1,332</td><td style="padding:7px;text-align:right;color:var(--red);font-weight:bold;">¥666</td></tr>
+        </tbody>
+        <tfoot><tr style="border-top:2.5px solid var(--ink);">
+          <td colspan="2" style="padding:9px;font-family:'ZCOOL KuaiLe',cursive;">活动小计</td>
+          <td style="padding:9px;text-align:right;font-family:'ZCOOL KuaiLe',cursive;font-size:1.05rem;color:var(--red);">¥2,644</td>
+          <td style="padding:9px;text-align:right;font-family:'ZCOOL KuaiLe',cursive;font-size:1.05rem;color:var(--red);">¥1,322</td>
+        </tr></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- 费用占比条 -->
+  <div style="margin-top:26px;">
+    <div style="font-family:'ZCOOL KuaiLe',cursive;font-size:0.95rem;text-align:center;margin-bottom:10px;color:var(--ink-light);">人均费用构成</div>
+    <div style="display:flex;height:30px;border-radius:15px;overflow:hidden;border:2px solid var(--border);">
+      <div style="width:63.9%;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Caveat',cursive;font-size:0.82rem;font-weight:700;">🚗 交通63.9%</div>
+      <div style="width:18.4%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Caveat',cursive;font-size:0.8rem;font-weight:700;">住宿18.4%</div>
+      <div style="width:17.7%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Caveat',cursive;font-size:0.8rem;font-weight:700;">活动17.7%</div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:20px;margin-top:8px;font-size:0.78rem;color:var(--ink-light);">
+      <span>● <span style="color:var(--red);">■</span> 交通 ¥4,764</span>
+      <span>● <span style="color:var(--blue);">■</span> 住宿 ¥1,371</span>
+      <span>● <span style="color:var(--green);">■</span> 活动 ¥1,322</span>
+    </div>
+  </div>
+
+  <!-- 总计 -->
+  <div style="text-align:center;margin-top:24px;padding:22px 16px;background:var(--ink);border-radius:16px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-15px;right:-15px;width:70px;height:70px;background:var(--orange);border-radius:50%;opacity:0.12;"></div>
+    <div style="position:absolute;bottom:-20px;left:-10px;width:60px;height:60px;background:var(--lake);border-radius:50%;opacity:0.1;"></div>
+    <div style="color:var(--ink-light);font-size:0.82rem;letter-spacing:0.08em;">新疆之旅 · 费用总计（不含餐饮及个人消费）</div>
+    <div style="margin-top:12px;display:flex;justify-content:center;gap:36px;flex-wrap:wrap;">
+      <div><div style="color:var(--yellow);font-family:'Caveat',cursive;font-size:0.85rem;">2人合计</div><div style="color:#fff;font-family:'ZCOOL KuaiLe',cursive;font-size:2.2rem;line-height:1.2;">¥14,914</div></div>
+      <div style="width:2px;background:#555;margin:8px 0;"></div>
+      <div><div style="color:var(--yellow);font-family:'Caveat',cursive;font-size:0.85rem;">人均</div><div style="color:#fff;font-family:'ZCOOL KuaiLe',cursive;font-size:2.2rem;line-height:1.2;">¥7,457</div></div>
+    </div>
+    <div style="margin-top:14px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+      <div style="background:rgba(255,255,255,0.08);padding:6px 14px;border-radius:8px;font-size:0.78rem;color:#bbb;">✈️ 机票 ¥2,939/人</div>
+      <div style="background:rgba(255,255,255,0.08);padding:6px 14px;border-radius:8px;font-size:0.78rem;color:#bbb;">🚂 火车 ¥1,046/人</div>
+      <div style="background:rgba(255,255,255,0.08);padding:6px 14px;border-radius:8px;font-size:0.78rem;color:#bbb;">🚗 租车 ¥780/人</div>
+      <div style="background:rgba(255,255,255,0.08);padding:6px 14px;border-radius:8px;font-size:0.78rem;color:#bbb;">🏨 住宿 ¥1,371/人</div>
+      <div style="background:rgba(255,255,255,0.08);padding:6px 14px;border-radius:8px;font-size:0.78rem;color:#bbb;">🎫 活动 ¥1,322/人</div>
+    </div>
+    <div style="color:#666;font-size:0.7rem;margin-top:12px;">* 机票、租车为已确认实际价格，住宿及活动为行程中标注价格<br>* 餐饮预估另需 ¥100-200/天/人，16天约 ¥1,600-3,200/人</div>
+  </div>
+</section>
+
+<!-- ===== 必带清单 ===== -->
+<section class="route-section hand-drawn" style="margin-top:30px;">
+  <h2>🎒 必带清单</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px;">
+    <div><div style="font-family:'ZCOOL KuaiLe',cursive;font-size:1rem;margin-bottom:6px;">👕 穿戴</div><ul style="list-style:none;font-size:0.88rem;line-height:2;"><li>☐ 冲锋衣/羽绒服</li><li>☐ 薄羽绒/抓绒衣</li><li>☐ 防晒衣</li><li>☐ 舒适徒步鞋</li><li>☐ 帽子+墨镜</li></ul></div>
+    <div><div style="font-family:'ZCOOL KuaiLe',cursive;font-size:1rem;margin-bottom:6px;">🧴 防护</div><ul style="list-style:none;font-size:0.88rem;line-height:2;"><li>☐ 高倍防晒霜 SPF50+</li><li>☐ 润唇膏</li><li>☐ 保湿面膜</li><li>☐ 驱蚊液</li><li>☐ 常用药品</li></ul></div>
+    <div><div style="font-family:'ZCOOL KuaiLe',cursive;font-size:1rem;margin-bottom:6px;">📱 装备</div><ul style="list-style:none;font-size:0.88rem;line-height:2;"><li>☐ 充电宝 ×2</li><li>☐ 相机+存储卡</li><li>☐ 自拍杆/三脚架</li><li>☐ 离线地图</li><li>☐ U型枕</li></ul></div>
+  </div>
+</section>
+
+<footer class="footer"><p>✨ 祝旅途愉快，平安归来！✨</p><p style="font-size:0.8rem;margin-top:8px;opacity:0.6;">手绘行程图 · 2025新疆之旅</p></footer>
+
+</div>
+<script>
+const observer=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.style.opacity='1';el.target.style.transform='translateY(0)'}})},{threshold:0.1});
+document.querySelectorAll('.day-card').forEach(c=>observer.observe(c));
+const rs=document.querySelector('.route-scroll');
+if(rs){let d=false,sx,sl;rs.onmousedown=e=>{d=true;sx=e.pageX-rs.offsetLeft;sl=rs.scrollLeft};rs.onmouseleave=rs.onmouseup=()=>d=false;rs.onmousemove=e=>{if(!d)return;e.preventDefault();rs.scrollLeft=sl-(e.pageX-rs.offsetLeft-sx)*1.5}}
+</script>
+</body>
+</html>
